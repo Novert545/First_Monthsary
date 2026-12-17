@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Monthsary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c2185b;
+    --blush: #fde8ef;
+    --ink: #5a3a44;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Lora', Georgia, serif;
+    color: var(--ink);
+    background: linear-gradient(-45deg, #fff5f8, #fde8ef, #fbd6e2, #f8bbd0);
+    background-size: 400% 400%;
+    animation: drift 14s ease infinite;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @keyframes drift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .bg-heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 0;
+    color: rgba(194, 24, 91, 0.35);
+    animation: rise linear forwards;
+  }
+  @keyframes rise {
+    to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+  header, .gallery, .letter-intro, .paper, footer {
+    position: relative;
+    z-index: 1;
+  }
+  header {
+    text-align: center;
+    padding: 64px 20px 24px;
+  }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    color: var(--rose);
+    margin: 0;
+    line-height: 1.1;
+  }
+  .subtitle {
+    font-style: italic;
+    margin-top: 12px;
+    font-size: 1.1rem;
+  }
+  .heart { color: var(--rose); animation: beat 2s ease-in-out infinite; display: inline-block; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+  }
+  figure {
+    background: #fff;
+    padding: 14px 14px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(194, 24, 91, 0.16);
+    margin: 0;
+    text-align: center;
+  }
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+  }
+  .photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 3.5rem;
+  }
+  .num {
+    font-family: 'Dancing Script', cursive;
+    color: var(--rose);
+    font-size: 1.7rem;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+  figcaption {
+    margin-top: 4px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  /* Letter section */
+  .letter-intro {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: var(--rose);
+    margin: 40px 0 0;
+  }
+  .paper {
+    position: relative;
+    max-width: 720px;
+    margin: 16px auto 90px;
+    padding: 64px 60px;
+    min-height: 920px;
+    background: radial-gradient(ellipse at center, #fcf4dc 0%, #f1dfb3 70%, #e3c88f 100%);
+    border-radius: 6px;
+    box-shadow: inset 0 0 90px rgba(120, 80, 20, 0.35), 0 12px 32px rgba(0, 0, 0, 0.22);
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 2;
+    color: #4a3320;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .paper:empty::before {
+    content: attr(data-placeholder);
+    color: rgb(6, 4, 3);
+    font-style: italic;
+  }
+  .paper:focus { box-shadow: inset 0 0 90px rgba(120, 80, 20, 0.35), 0 12px 32px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(194, 24, 91, 0.25); }
+  footer {
+    text-align: center;
+    padding: 0 20px 48px;
+    font-style: italic;
+    color: var(--rose);
+  }
+  @media (max-width: 560px) {
+    .paper { padding: 44px 28px; min-height: 700px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Happy First Monthsary</h1>
+  <p class="subtitle">Collection of me and you my Babaa lovess<span class="heart">&#10084;</span></p>
+</header>
+
+<main class="gallery" id="gallery"></main>
+
+<h2 class="letter-intro">For You, With Love</h2>
+<div class="paper" id="letter" contenteditable="true" data-placeholder="
+My Baba lovess, 
+   I will alwayss be thankful that you came in to my life. You are the diamond to my life, my sweeet and my precious. I always pray to God to protect our relationship always, and to pray that we may help each other grow as time goes on. May we always love each other po Baba ko. I cherish youu po alwayss Baba ko and I promise to never once hurt you in my life, you can take my word for that po. I know po baba we may face challenges always especially the distance, but let us promise to each other baba ko, that no matter what happens we will alwayss choose us. 
+Your Baba lovess 
+- Jhet"></div>
+
+<footer>Forever yours - Jhet &#10084;</footer>
+
+<script>
+  // Replace each "src" with your photo (a web link, or a data: image) and edit the captions.
+  const PHOTOS = [
+    { src: "one.jpg", label: "Our First pic", caption: "First pic togetherrr" },
+    { src: "two.jpg", label: "First date", caption: "First date sa labas at qoufee qouhh" },
+    { src: "three.jpg", label: "Recognition dayy", caption: "Grabeee Consecutivee Deanss lists siya dito, my idol" },
+    { src: "four.jpg", label: "Bosh Graduation", caption: "Ako nag hardhat hehehe" },
+    { src: "five.jpg", label: "SumoBot competiton", caption: "Yayyyy magaling si Lavobottt ng aking baba, spectator langss si Joberts this time" },
+    { src: "twenty.jpg", label: "Hanap Dormm sa Naga", caption: "malapit na OJT time niyo dito baba hehehe, time to find a place to stay" },
+    { src: "six.jpg", label: "Jogginggg", caption: "out of shape na dito si Joberts, wala ng cardio" },
+    { src: "seven.jpg", label: "First day ng aking baba sa Deca", caption: "Lipatt na siyaa sa Deca for her OJT timeeeee" },
+    { src: "eight.jpg", label: "Birthdayyy ni Jobertsss (June 17, 2026) ", caption: "Sinurprise ako ditooo, kala ko nasa Naga umuwi pala HAHAHAH. thank youuu poo soo muchhh babaa koooo" },
+    { src: "nine.jpg", label: "Date at Nagaa ", caption: "Visited you in Naga to spend some time, causee I really really missed youu my babaa kooo" },
+    { src: "ten.jpg", label: "Birthdayyy ng akinggg Babaa lovesss (July 19, 2026)", caption: "Happy Birthdayy pooo my Babaaaa, I loveee youu poo so sooo muchhhh, superrrrr superrr tropperrr" },
+    { src: "eleven.jpg", label: "Date at Sawangann", caption: "I wish we spentt moree timee walkingg here baba koo, but I still enjoyed everyy second of it" },
+    { src: "twelve.jpg", label: "Last day in Bicol", caption: "Last day bago uamlis si Jobert to work at Manila" },
+    { src: "thirteen.jpg", label: "Video call momentsss", caption: "cuteee toooo HAHAHAHAH" },
+    { src: "fourteen.jpg", label: "LDR", caption: "Thankkk youu poo baba koo for alwayss being theree even though the distancee can really be a challenge" },
+    { src: "fifteen.jpg", label: "Back in Bicol", caption: "After almostt 5 monthss of LDR umuwii dinss si Jobert for Vacation, and nag kita na muliii yayyyyyy" },
+    { src: "sixteen.jpg", label: "Officially a couple (November 18, 2026)", caption: "Now Girlfriend and Boyfrienddd officiallyyy" },
+    { src: "seventeen.jpg", label: "Back to our spot", caption: "Date at the place where we went for out first dateee" },
+    { src: "eighteen.jpg", label: "Spending my vacation with youu", caption: "I was soooo happyy during my vacation beacause I got to see and hug youu againss my babaa kooo, I missed youu poo soo sooo muchhhh, mwapss mwapssss. I loveee youu poo alwayss and forever" },
+    { src: "nineteen.jpg", label: "Balik Work", caption: "When kaya matatapos tong LDR na to. I cant wait for the day talaga baba na hinde na tayo malayo sa isat isa" },
+  ];
+
+  const gallery = document.getElementById("gallery");
+  PHOTOS.forEach((p, i) => {
+    const fig = document.createElement("figure");
+    if (p.src) {
+      const img = document.createElement("img");
+      img.className = "photo";
+      img.src = p.src;
+      img.alt = p.caption;
+      fig.appendChild(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "photo photo-empty";
+      ph.innerHTML = "&#10084;";
+      fig.appendChild(ph);
+    }
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = p.label || ("Month " + (i + 1));
+    fig.appendChild(num);
+    const cap = document.createElement("figcaption");
+    cap.textContent = p.caption;
+    fig.appendChild(cap);
+    gallery.appendChild(fig);
+  });
+</script>
+
+<!-- Background music: replace SONG_URL_HERE with a hosted .mp3 link -->
+<audio id="bgm" src="song.mp3" loop></audio>
+<button id="musicBtn" style="position:fixed;bottom:20px;right:20px;z-index:10;border:none;border-radius:50%;width:52px;height:52px;background:#c2185b;color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)">&#9835;</button>
+<script>
+  const bgm = document.getElementById("bgm");
+  const musicBtn = document.getElementById("musicBtn");
+  musicBtn.addEventListener("click", () => {
+    if (bgm.paused) { bgm.play(); musicBtn.innerHTML = "&#10074;&#10074;"; }
+    else { bgm.pause(); musicBtn.innerHTML = "&#9835;"; }
+  });
+
+  // Floating hearts
+  const symbols = ["&#10084;", "&#9829;", "&#10084;", "&#10084;"];
+  setInterval(() => {
+    const h = document.createElement("span");
+    h.className = "bg-heart";
+    h.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (12 + Math.random() * 22) + "px";
+    const dur = 6 + Math.random() * 6;
+    h.style.animationDuration = dur + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }, 500);
+</script>
+</body>
+</html>
